@@ -11,7 +11,7 @@ topik_list = [
     "Hot news crypto dari seluruh dunia yang paling berdampak ke pasar",
     "Regulasi baru di dunia crypto (kebijakan pemerintah, ETF, pajak, atau izin bursa)",
     "Analisis singkat peluang buy atau sell coin populer (wajib sertakan disclaimer DYOR / bukan saran finansial)",
-    "Lowongan kerja atau peluang karier di industri Web3 & blockchain (posisi, skill yang dicari, dan alamat pengiriman lamaran)",
+    "Lowongan kerja atau peluang karier di industri Web3 & blockchain (posisi, skill yang dicari, alamat pengiriman lamaran dan link detil informasi)",
     "Arah uang pemain besar (whale atau institusi)",
     "Tren masa depan yang masih terasa asing tapi berpotensi besar",
     "Mengoreksi mitos umum atau kebiasaan yang diam-diam merugikan banyak trader",
