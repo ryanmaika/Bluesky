@@ -12,6 +12,16 @@ topik_list = [
     "Regulasi baru di dunia crypto (kebijakan pemerintah, ETF, pajak, atau izin bursa)",
     "Analisis singkat peluang buy atau sell coin populer (wajib sertakan disclaimer DYOR / bukan saran finansial)",
     "Lowongan kerja atau peluang karier di industri Web3 & blockchain (posisi, skill yang dicari, dan alamat pengiriman lamaran)",
+    "Arah uang pemain besar (whale atau institusi)",
+    "Tren masa depan yang masih terasa asing tapi berpotensi besar",
+    "Mengoreksi mitos umum atau kebiasaan yang diam-diam merugikan banyak trader",
+    "Contrarian Take (Opini Berlawanan)",
+    "Cerita tentang peretasan, rug pull, atau modus phishing Web3",
+    "Dampak berita besar dunia (suku bunga The Fed, tarif perdagangan, kebijakan pajak, 
+    atau izin bursa di berbagai negara) terhadap pasar crypto",
+    "Perbandingan teknologi atau ekosistem (misalnya Ethereum Layer-2, inovasi di jaringan Bitcoin, atau cross-chain) 
+    tanpa harus memaksa orang membeli koin tertentu",
+    
 ]
 
 topik_terpilih = random.choice(topik_list)
