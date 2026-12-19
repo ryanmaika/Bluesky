@@ -15,7 +15,7 @@ jobs:
 
       - name: Setup Python
         uses: actions/setup-python@v6
-        with: 1 key
+        with:
           python-version: '3.11'
 
       - name: Install dependencies
