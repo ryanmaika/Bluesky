@@ -1,10 +1,7 @@
 name: Bluesky AI Agent
 
 on:
-  schedule:
-    # Contoh: Berjalan setiap hari jam 09:00 WIB (02:00 UTC)
-    - cron: '7,37 * * * *'
-  workflow_dispatch: # Agar bisa dites manual lewat tombol
+  workflow_dispatch: # Hanya dipicu oleh cron-job.org atau tombol manual
 
 jobs:
   post-to-bluesky:
