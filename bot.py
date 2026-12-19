@@ -1,12 +1,16 @@
+import io
 import os
 import random
-from atproto import Client
+import urllib.parse
+import requests
+from PIL import Image
+from atproto import Client, models
 from google import genai
 
 # 1. Konfigurasi AI (Google GenAI SDK terbaru)
 ai_client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
 
-# 2. Daftar pilihan topik crypto yang akan diacak setiap kali bot berjalan
+# 2. Daftar pilihan topik crypto
 topik_list = [
     "Hot news crypto dari seluruh dunia yang paling berdampak ke pasar",
     "Regulasi baru di dunia crypto (kebijakan pemerintah, ETF, pajak, atau izin bursa)",
@@ -25,37 +29,70 @@ topik_list = [
 topik_terpilih = random.choice(topik_list)
 print("Topik terpilih:", topik_terpilih)
 
-# 3. Prompt untuk AI Agent
+# 3. Minta Gemini membuat TEKS POSTINGAN + PROMPT GAMBAR sekaligus
 prompt = f"""
 Kamu adalah seorang analis dan kurator konten crypto untuk media sosial Bluesky.
-Buatlah 1 postingan singkat dan menarik berdasarkan SATU topik berikut:
-Topik: {topik_terpilih}
+Berdasarkan SATU topik ini: "{topik_terpilih}"
 
-Aturan wajib:
-1. Hanya bahas 1 topik di atas secara fokus dan informatif.
-2. Gunakan bahasa Indonesia yang santai, tajam, dan mudah dipahami.
-3. Jangan mengarang angka harga pasti atau tanggal jika tidak yakin—fokus pada insight, tren, atau konsep utama.
-4. Jika topik membahas buy/sell, wajib tambahkan catatan singkat "DYOR / NFA".
-5. Maksimal 300 karakter (sudah termasuk hashtag).
-6. Sertakan 1-2 hashtag relevan (contoh: #Crypto #Web3 #Bitcoin).
-7. Langsung berikan teks postingannya saja, tanpa kalimat pembuka/penutup atau tanda kutip.
-8. Untuk memperbagus berikan 1 atau 2 emoji yang sesuai dengan topik pada awal postingan dan akhir postingan.
+Buatlah output dengan format PERSIS seperti berikut (tanpa tambahan teks lain):
+TEKS: [1 postingan singkat bahasa Indonesia santai & tajam, maks 300 karakter, sertakan 1-2 hashtag. Jika bahas buy/sell wajib tambah DYOR / NFA. Jangan mengarang angka harga pasti.]
+IMAGE_PROMPT: [1 deskripsi visual singkat dalam bahasa Inggris untuk AI image generator, gaya modern crypto editorial illustration/3D render, tanpa teks di dalam gambar]
 """
 
 response = ai_client.models.generate_content(
     model="gemini-3.5-flash-lite",
     contents=prompt,
 )
-isi_postingan = response.text.strip()
+hasil = response.text.strip()
 
-# Pastikan tidak melebihi batas 300 karakter Bluesky
+# Pisahkan TEKS dan IMAGE_PROMPT
+isi_postingan = ""
+image_prompt = "futuristic cryptocurrency digital finance concept, glowing neon blue and gold, 3d editorial illustration, clean minimal"
+
+for baris in hasil.splitlines():
+    if baris.startswith("TEKS:"):
+        isi_postingan = baris.replace("TEKS:", "").strip()
+    elif baris.startswith("IMAGE_PROMPT:"):
+        image_prompt = baris.replace("IMAGE_PROMPT:", "").strip()
+
+if not isi_postingan:
+    isi_postingan = hasil[:287]
 if len(isi_postingan) > 290:
     isi_postingan = isi_postingan[:287] + "..."
 
-# 4. Posting ke Bluesky
+print("Teks postingan:", isi_postingan)
+print("Prompt gambar:", image_prompt)
+
+# 4. Generate & unduh gambar GRATIS via Pollinations AI
+encoded_prompt = urllib.parse.quote(image_prompt)
+image_url = f"https://image.pollinations.ai/prompt/{encoded_prompt}?width=1024&height=576&nologo=true"
+
+img_data = None
+try:
+    img_res = requests.get(image_url, timeout=60)
+    if img_res.status_code == 200:
+        # Kompres ke JPEG agar ukuran pasti di bawah batas 1 MB Bluesky
+        img = Image.open(io.BytesIO(img_res.content)).convert("RGB")
+        buffer = io.BytesIO()
+        img.save(buffer, format="JPEG", quality=85, optimize=True)
+        img_data = buffer.getvalue()
+        print(f"Gambar berhasil digenerate ({len(img_data) // 1024} KB)")
+except Exception as e:
+    print("Gagal generate gambar, lanjut posting teks saja:", e)
+
+# 5. Posting ke Bluesky (Teks + Gambar jika berhasil)
 bsky_client = Client()
 bsky_client.login(os.environ["BLUESKY_HANDLE"], os.environ["BLUESKY_APP_PASSWORD"])
 
-post = bsky_client.send_post(text=isi_postingan)
-print("Berhasil posting:", isi_postingan)
-print("URI:", post.uri)
+if img_data:
+    aspect_ratio = models.AppBskyEmbedDefs.AspectRatio(width=16, height=9)
+    post = bsky_client.send_image(
+        text=isi_postingan,
+        image=img_data,
+        image_alt=image_prompt[:200],
+        image_aspect_ratio=aspect_ratio,
+    )
+    print("Berhasil posting teks + gambar! URI:", post.uri)
+else:
+    post = bsky_client.send_post(text=isi_postingan)
+    print("Berhasil posting teks saja! URI:", post.uri)
