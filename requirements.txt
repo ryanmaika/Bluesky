@@ -1,2 +1,4 @@
 atproto
 google-genai
+requests
+Pillow
