@@ -7,10 +7,9 @@ ai_client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
 
 # Ubah prompt ini sesuai topik informasi yang ingin diposting AI Agent
 prompt = """
-Buatkan 1 postingan singkat dan menarik untuk media sosial Bluesky tentang Crypto
-(Berita, Tips, Harga naik dan turun coin, regulasi terupdate crypto, lowongan kerja di crypto, saran buy dan sell coin crypto) 
-1 postingan 1 topik misalnya berita terupdate crypro, kemudian postingan selanjutanya mengenai tips cryto (jangan campur da tetapkan 1 topik 
-pada 1 postingan)
+Buatkan 1 postingan singkat dan menarik untuk media sosial Bluesky tentang Dunia Crypto.
+Setiap postingan mencakup 1 topik khusus dengan pilihan topik (Hot news crypto dari seluruh dunia/ regulasi 
+baru di crypto/ rekomendasi buy or sell coin/ lowongan kerja di web3)
 Maksimal 300 karakter, gunakan bahasa Indonesia yang santai dan 1-2 hashtag relevan.
 """
 
