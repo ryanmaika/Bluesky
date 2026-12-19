@@ -35,7 +35,7 @@ Aturan wajib:
 2. Gunakan bahasa Indonesia yang santai, tajam, dan mudah dipahami.
 3. Jangan mengarang angka harga pasti atau tanggal jika tidak yakin—fokus pada insight, tren, atau konsep utama.
 4. Jika topik membahas buy/sell, wajib tambahkan catatan singkat "DYOR / NFA".
-5. Maksimal 250 karakter (sudah termasuk hashtag).
+5. Maksimalkan 300 karakter (sudah termasuk hashtag).
 6. Sertakan 1-2 hashtag relevan (contoh: #Crypto #Web3 #Bitcoin).
 7. Langsung berikan teks postingannya saja, tanpa kalimat pembuka/penutup atau tanda kutip.
 8. Untuk memperbagus berikan 1 atau 2 emoji yang sesuai dengan topik pada awal postingan dan akhir postinga
