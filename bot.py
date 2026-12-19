@@ -31,7 +31,7 @@ Aturan wajib:
 5. Maksimal 300 karakter (sudah termasuk hashtag).
 6. Sertakan 1-2 hashtag relevan (contoh: #Crypto #Web3 #Bitcoin).
 7. Langsung berikan teks postingannya saja, tanpa kalimat pembuka/penutup atau tanda kutip.
-8. Untuk memperbagus berikan 1 atau 2 emoji yang sesuai dengan topik.
+8. Untuk memperbagus berikan 1 atau 2 emoji yang sesuai dengan topik pada awal postingan dan akhir postingan.
 """
 
 response = ai_client.models.generate_content(
