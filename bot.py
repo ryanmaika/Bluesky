@@ -17,7 +17,7 @@ topik_list = [
     "Mengoreksi mitos umum atau kebiasaan yang diam-diam merugikan banyak trader",
     "Contrarian Take (Opini Berlawanan)",
     "Cerita tentang peretasan, rug pull, atau modus phishing Web3",
-    "Berita besar dunia seperti suku bunga,tarif perdagangan, kebijakan pajak, atau izin bursa di berbagai negara terhadap pasar crypto",
+    "Berita besar dunia seperti suku bunga The Fed,tarif perdagangan, kebijakan pajak, atau izin bursa di berbagai negara terhadap pasar crypto",
     "Teknologi atau ekosistem (misalnya Ethereum Layer-2, inovasi di jaringan Bitcoin, atau cross-chain) tanpa harus memaksa orang membeli koin tertentu",
     
 ]
